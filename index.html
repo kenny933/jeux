@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeu Phaser - Carré mobile avec fond animé</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.11.0/dist/phaser.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="margin:0; background:#f0eeee;">
+<script>
+const config = {
+  type: Phaser.AUTO,
+  width: 500,
+  height: 900,
+  physics: {
+    default: 'arcade',
+    arcade: { gravity: { y: 0 } }
+  },
+  scene: {
+    preload,
+    create,
+    update 
+  }
+};
+
+const game = new Phaser.Game(config);
+
+let player, cursors;//let :variables en géneral(peut contenir n'importe quels types)
+const speed = 1000;
+
+// --- Fonction preload : création de la texture du joueur ---
+function preload() {
+  // Création d'un carré vert qui servira de texture
+  const graphics = this.make.graphics({ x: 0, y: 0, add: false });
+  graphics.fillStyle(0xff0000, 1); // vert   (color,alpha)
+                                   //color->valeur hexadécimale
+                                   //alpa->l'opacité 
+  graphics.fillRect(0, 0, 40, 40);//(x,y,witdh,heigth)
+  graphics.generateTexture('playerTexture', 40, 40);//creation de la stucture
+                                                    //(key,witdh,height);
+
+                                                    //this.add.sprite(x, y, 'playerTexture');
+
+  graphics.destroy();
+}
+
+// --- Fonction create : mise en place du fond, du joueur, et des contrôles ---
+function create() {
+  // Fond graphique (couleur de fond bleu clair)
+  this.cameras.main.setBackgroundColor('#87CEEB');
+
+  // Création du joueur au centre de l’écran
+  player = this.physics.add.sprite(config.width / 2, config.height / 2, 'playerTexture');
+  player.setTint(0x0000ff); // le joueur est bleu
+  player.setCollideWorldBounds(true); // ne pas sortir de l'écran
+
+  // Définir les touches directionnelles
+  cursors = this.input.keyboard.createCursorKeys();
+}
+
+// --- Fonction update : contrôle du joueur ---
+function update() {
+  player.setVelocity(0);
+
+  if (cursors.left.isDown) {
+    player.setVelocityX(-speed);
+  } else if (cursors.right.isDown) {
+    player.setVelocityX(speed);
+  }
+
+  if (cursors.up.isDown) {
+    player.setVelocityY(-speed);
+  } else if (cursors.down.isDown) {
+    player.setVelocityY(speed);
+  }
+}
+
+</script>
+
+</body>
+</html>

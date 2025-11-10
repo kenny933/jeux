@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script >
+    class SimpleMove extends Phaser.Scene{
+        
+        constructor(){
+            super("SimpleMove");
+
+        }
+
+        create(){
+            //creation du jouer: un carré bleu
+            this.player=this.add.rectangle(400,300,400,blue);
+            this.physics.add.existing(this.player);
+            this.player.body.SetCollideWorldBounds(true);
+
+            //récuperation des touches directionnelles
+            this.cursor=this.input.keyboard.createCursorkeys();
+
+            //(optionnel) pour ceux qui preferent ZQSD 
+            this.keys=this.input.keyboard.addKeys('Z,Q,S,D');
+
+            //vitesse du joueur
+            this.speed=200;
+
+            //texte d'aide 
+           }
+        update(){
+            this.player.body.setVelocity(0);
+
+            //--contrôles clavier--
+            if(this.cursor.left.isDown || this.keys.right.isDown){
+                this.player.body=setVelocity(this.speed);
+            else if(this.cursor.right.isDown ||this.key
+            }
+        }
+    }
+    </script>
+</body>
+</html>

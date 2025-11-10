@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+#game {
+  margin: 20px auto;
+  width: 800px;
+  height: 600px;
+  border: 2px solid #fff;
+}

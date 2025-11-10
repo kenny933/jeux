@@ -1,9 +1,19 @@
-const http = require('http');
+const express = require('express');
+const path = require('path');
+const cors = require('cors');
 
-const server = http.createServer((req, res) => {
-    res.end("Bienvenue sur mon serveur Node.js!");
+const app = express();
+app.use(cors());
+
+// Dossier des fichiers statiques (CSS, JS, images, etc.)
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Page principale
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-server.listen(3000, () => {
-    console.log("Serveur démarré sur http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`✅ Serveur lancé sur http://localhost:${PORT}`);
 });
